@@ -1,5 +1,25 @@
 # @taskset/contracts
 
+## 6.4.0
+
+### Minor Changes
+
+- 0f970cb: Add `taskset kanban` to browse tasks and documents in a local browser. Open
+  cards for Markdown, checklist progress, and linked records. The CLI includes
+  the browser assets and reads existing workspace files.
+  
+  Refresh the CLI and core runtime dependencies.
+
+## 6.3.0
+
+### Minor Changes
+
+- 0f970cb: Add `taskset kanban` to browse tasks and documents in a local browser. Open
+  cards for Markdown, checklist progress, and linked records. The CLI includes
+  the browser assets and reads existing workspace files.
+  
+  Refresh the CLI and core runtime dependencies.
+
 ## 6.2.0
 
 ### Minor Changes
