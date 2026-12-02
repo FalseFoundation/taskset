@@ -46,15 +46,15 @@
 		"node": ">=24.16.0"
 	},
 	"dependencies": {
-		"@tanstack/pacer": "0.21.1",
+		"@tanstack/pacer": "0.23.1",
 		"@taskset/contracts": "workspace:*",
 		"@taskset/utils": "workspace:*",
-		"zod": "4.6.5"
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
 		"@taskset/configs": "workspace:*",
-		"@types/node": "^26.6.3",
+		"@types/node": "^26.6.11",
 		"typescript": "^7.0.2",
-		"vitest": "^5.0.2"
+		"vitest": "^5.1.2"
 	}
 }

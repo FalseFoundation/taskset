@@ -47,11 +47,11 @@
 	},
 	"dependencies": {
 		"@taskset/utils": "workspace:*",
-		"zod": "4.6.5"
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
 		"@taskset/configs": "workspace:*",
 		"typescript": "^7.0.2",
-		"vitest": "^5.0.2"
+		"vitest": "^5.1.2"
 	}
 }

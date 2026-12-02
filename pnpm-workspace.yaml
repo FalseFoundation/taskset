@@ -10,8 +10,11 @@ allowBuilds:
   sharp: true
 
 minimumReleaseAgeExclude:
-  - '@xmldom/xmldom@0.9.12'
-  - '@xmldom/xmldom@0.9.11'
+  - "@xmldom/xmldom@0.9.12"
+  - "@xmldom/xmldom@0.9.11"
+  - "@tanstack/db-ivm@1.0.0-rc.1.5"
+  - "@tanstack/db@1.0.0-rc.1.7"
+  - "@tanstack/react-db@1.0.0-rc.1.7"
 
 # minimumReleaseAgeExclude:
 #   - esbuild@0.28.1
@@ -20,6 +23,11 @@ minimumReleaseAgeExclude:
 # overrides:
 #   '@xmldom/xmldom': 0.9.12
 #   esbuild: 0.28.1
+
+overrides:
+  # Nextra still pulls in versions flagged by pnpm audit.
+  "katex@<0.18.2": ^0.19.1
+  "@ts-morph/common@0.28.1>minimatch": ^11.0.10
 
 patchedDependencies:
   nextra-theme-docs@4.6.1: patches/nextra-theme-docs@4.6.1.patch

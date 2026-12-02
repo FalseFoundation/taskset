@@ -65,6 +65,15 @@ taskset init
 
 `init` creates `.taskset/` with directories for tasks and every document kind. It does not require `taskset.config.ts`. Add `--config` only when you want an optional TypeScript overlay.
 
+## Browse the workspace
+
+```bash
+taskset kanban --open
+```
+
+Open a local board for tasks or any document kind. Click cards to read their
+Markdown, checklists, and linked Taskset records.
+
 ## A first delivery loop
 
 Capture intent, lock a choice, then track the work that implements it:

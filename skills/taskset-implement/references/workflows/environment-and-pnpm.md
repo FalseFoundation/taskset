@@ -7,18 +7,22 @@ Pinned environment, pnpm, Turbo, Taskset dogfooding, and package scripts.
 Use the versions pinned by the repository:
 
 - Node `24.16.0` from `.nvmrc`
-- pnpm `11.5.2` from `packageManager`
+- pnpm `12.25.1` from `packageManager`
 - TypeScript and other tools from the lockfile
 
 Initial setup:
 
 ```bash
+corepack enable pnpm
 pnpm install --frozen-lockfile
 ```
 
 Do not replace pnpm with npm, Yarn, or Bun for workspace operations. Update
 `.nvmrc`, `engines`, `packageManager`, and the lockfile together when changing
-the supported toolchain.
+the supported toolchain. Use a full workspace install before verifying the
+root build. A filtered install can leave `apps/www` without `next` even when
+the CLI and Kanban build successfully. If `pnpm --version` also stalls, check
+the package-manager bootstrap before debugging the Taskset command.
 
 ## pnpm and Turbo
 

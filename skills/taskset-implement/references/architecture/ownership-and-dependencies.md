@@ -13,6 +13,7 @@ Repository ownership, package identity, dependency flow, and core runtime owners
 | `packages/tui/` | Keyboard-driven terminal interface over core; package `@taskset/tui` |
 | `packages/mcp/` | MCP tools and context bundles over core; package `@taskset/mcp` |
 | `packages/kanban/` | Web Kanban interface and board-specific presentation; package `@taskset/kanban` |
+| `packages/ui/` | Shared shadcn and ReUI components and design tokens; package `@taskset/ui` |
 | `packages/extension/` | VS Code integration, explorers, hovers, code lenses, and editor commands; package `@taskset/extension` |
 | `packages/configs/` | Shared TypeScript and tool configuration; package `@taskset/configs` |
 | `apps/office/` | Stakeholder dashboards, roadmaps, reports, and planning views; package `@taskset/office` |
@@ -30,6 +31,9 @@ The publishable npm runtime is `@taskset/cli` and its dependency chain:
 `@taskset/core`, `@taskset/contracts`, and `@taskset/utils`. Other workspace
 packages and apps remain private until they have an intentional public
 contract. Recursive publication must preserve this runtime dependency closure.
+The CLI has a build dependency on `@taskset/kanban` and includes its static
+assets in the tarball. `@taskset/ui` supplies shared components to browser
+interfaces.
 
 Do not add a top-level owner when an existing package or app already fits.
 Within an owning package, prefer responsibility-based names such as `config.ts`

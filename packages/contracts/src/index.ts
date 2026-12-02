@@ -40,6 +40,15 @@ export {
 	LEGACY_ULID_ENTITY_ID_PATTERN,
 	needsEntityIdMigration,
 } from './entityId.ts'
+export type {
+	BoardDefinition,
+	BoardDetail,
+	BoardItem,
+	BoardKind,
+	BoardReference,
+	BoardSnapshot,
+	BoardStatus,
+} from './kanban.ts'
 export {
 	SYNC_DELETION_BEHAVIORS,
 	SYNC_DIRECTIONS,

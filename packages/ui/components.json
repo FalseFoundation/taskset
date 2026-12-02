@@ -1,0 +1,24 @@
+{
+	"$schema": "https://ui.shadcn.com/schema.json",
+	"style": "base-nova",
+	"rsc": false,
+	"tsx": true,
+	"tailwind": {
+		"config": "",
+		"css": "src/styles/globals.css",
+		"baseColor": "neutral",
+		"cssVariables": true,
+		"prefix": ""
+	},
+	"iconLibrary": "lucide",
+	"aliases": {
+		"components": "@taskset/ui/components",
+		"ui": "@taskset/ui/components",
+		"utils": "@taskset/ui/lib/utils",
+		"lib": "@taskset/ui/lib",
+		"hooks": "@taskset/ui/hooks"
+	},
+	"registries": {
+		"@reui": "https://reui.io/r/{style}/{name}.json"
+	}
+}

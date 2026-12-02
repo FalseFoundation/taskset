@@ -17,12 +17,17 @@ synchronization, or snapshots before implementation.
 ## Setup
 
 ```bash
+corepack enable pnpm
 pnpm install --frozen-lockfile
+pnpm build
+pnpm exec taskset task list
 pnpm check
-pnpm taskset task list
 ```
 
 Use the Node and pnpm versions declared by `.nvmrc` and `packageManager`.
+Check `pnpm --version` if a command stalls before its first output. A full
+workspace install links the dependencies needed by `pnpm build`, including
+Next.js in `apps/www`.
 
 ## Develop Taskset With Taskset
 

@@ -4,8 +4,9 @@
 
 The consumer-facing npm package is `@taskset/cli`. It exposes the `taskset`
 executable, re-exports `defineConfig` for `taskset.config.ts`, and ships the
-repository `docs/` and `skills/` trees in the published tarball (copied beside
-the package during `pnpm --filter @taskset/cli build`).
+repository `docs/`, `skills/`, and browser assets in the published tarball.
+Run `pnpm exec turbo run build --filter=@taskset/cli` to build the Kanban
+workspace before the CLI copies its client assets.
 
 The public runtime package set is:
 

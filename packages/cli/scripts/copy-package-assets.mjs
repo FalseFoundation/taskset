@@ -20,3 +20,11 @@ cpSync(
 	path.join(repoRoot, 'apps/www/public/llms.txt'),
 	path.join(packagedAgentsDirectory, 'llms.txt'),
 )
+
+cpSync(
+	path.join(repoRoot, 'packages/kanban/dist/client'),
+	path.join(cliRoot, 'dist/kanban-assets'),
+	{
+		recursive: true,
+	},
+)

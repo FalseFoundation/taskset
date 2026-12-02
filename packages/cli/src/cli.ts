@@ -65,6 +65,7 @@ import * as z from 'zod'
 const USAGE = `Usage:
   taskset init [--config] [--cwd <path>]
   taskset config [--json] [--cwd <path>]
+  taskset kanban [--cwd <path>] [--port <port>] [--open]
   taskset doctor [--json] [--cwd <path>]
   taskset generate [--json] [--cwd <path>]
   taskset snapshot create|list [--json] [--cwd <path>]
@@ -149,6 +150,17 @@ const CommonValuesSchema = z.strictObject({
 const InitValuesSchema = z.strictObject({
 	cwd: CwdSchema,
 	config: z.boolean().optional(),
+})
+
+const KanbanValuesSchema = z.strictObject({
+	cwd: CwdSchema,
+	port: z
+		.string()
+		.regex(/^\d+$/, 'Use a port number')
+		.transform(Number)
+		.pipe(z.number().int().min(0).max(65535))
+		.optional(),
+	open: z.boolean().optional(),
 })
 
 const ConcurrencySchema = z.coerce.number().int().min(1).max(32).optional()
@@ -945,6 +957,23 @@ export async function runCli(args: readonly string[], context: CliContext = {}):
 
 		if (!command || command === 'help' || command === '--help' || command === '-h') {
 			stdout(USAGE)
+			return 0
+		}
+
+		if (command === 'kanban') {
+			if (subcommand === '--help' || subcommand === '-h') {
+				stdout('Usage: taskset kanban [--cwd <path>] [--port <port>] [--open]\n')
+				return 0
+			}
+			const parsed = parseArgs({
+				args: commandArgs,
+				allowPositionals: false,
+				options: { cwd: { type: 'string' }, port: { type: 'string' }, open: { type: 'boolean' } },
+			})
+			const values = parseSchema(KanbanValuesSchema, parsed.values, 'kanban options')
+			const repository = await discoverRepository(resolveCommandCwd(cwd, values.cwd))
+			const { serveKanban } = await import('./kanban/server.ts')
+			await serveKanban(repository, values, stdout, stderr)
 			return 0
 		}
 

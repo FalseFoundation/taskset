@@ -34,5 +34,16 @@
 			"indentWidth": 2,
 			"indentStyle": "tab"
 		}
-	}
+	},
+	"markdown": {
+		"formatter": {
+			"enabled": false
+		}
+	},
+	"overrides": [
+		{
+			"includes": ["packages/kanban/src/styles.css", "packages/ui/src/styles/globals.css"],
+			"css": { "parser": { "tailwindDirectives": true } }
+		}
+	]
 }

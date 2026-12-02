@@ -41,6 +41,12 @@ UI and interaction surfaces use feature-based architecture. Each feature
 colocates its components, state, adapters, fixtures, and tests. Shared code is
 promoted only when several features genuinely depend on it.
 
+The CLI packages the TanStack Start build from `@taskset/kanban`. Its local
+HTTP adapter calls the core repositories for canonical records and serves the
+browser build and a read-only workspace API on loopback. `@taskset/ui` owns the
+shared shadcn and ReUI components and theme. The browser collection and local
+display preferences are disposable.
+
 ## Core and Server Organization
 
 Core uses a DDD-lite modular monolith:

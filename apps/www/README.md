@@ -19,11 +19,12 @@ Current contents:
 - `/posts` routes backed by app-local Markdown in `posts/`
 - app-local Next.js configuration
 
-The root pnpm overrides keep Nextra on Zod 4.3.6 until its layout schemas are
-compatible with Zod 4.4.x. `@taskset/contracts` continues to use its own current
-Zod version. Development and production builds use Next's webpack mode because
-Turbopack does not reliably discover new files through the external
-documentation content symlink.
+Development and production builds use Next's webpack mode because Turbopack
+does not reliably discover new files through the external documentation
+content symlink.
+
+Nextra's Twoslash integration needs TypeScript 6. The workspace dependency
+update keeps TypeScript within each package's declared major range.
 
 Next.js and the React compiler are dependencies of this app only. Shared
 TypeScript presets remain in `@taskset/configs`; framework runtime

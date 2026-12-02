@@ -76,6 +76,27 @@ Human output is the config file path when a config exists, or `defaults (<root-d
 }
 ```
 
+### `kanban`
+
+```bash
+taskset kanban [--cwd <path>] [--port <port>] [--open]
+```
+
+Starts a local, read-only browser view for the nearest Taskset workspace. Open
+the printed URL or pass `--open` to launch it in the default browser. Taskset binds
+to `127.0.0.1` and tries port `4173` unless you specify a port. Use `--port 0` for
+a free port. The command keeps serving the workspace in the terminal. Press
+Ctrl+C to stop the server.
+
+Tasks and each document kind have their own status board. Search cards, filter
+by owner or assignee, and open a card to read its Markdown, frontmatter,
+references, and backlinks. The board refreshes as Markdown changes. Use
+**Refresh** to reread the workspace immediately.
+
+Card density, theme, hidden empty lanes, and lane order are browser display
+preferences. Card statuses and checklist values come from the workspace
+Markdown.
+
 ### `doctor`
 
 ```bash

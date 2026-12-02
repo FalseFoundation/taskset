@@ -53,12 +53,13 @@
 	"dependencies": {
 		"@taskset/contracts": "workspace:*",
 		"@taskset/core": "workspace:*",
-		"zod": "4.6.5"
+		"zod": "4.6.7"
 	},
 	"devDependencies": {
 		"@taskset/configs": "workspace:*",
-		"@types/node": "^26.6.3",
+		"@taskset/kanban": "workspace:*",
+		"@types/node": "^26.6.11",
 		"typescript": "^7.0.2",
-		"vitest": "^5.0.2"
+		"vitest": "^5.1.2"
 	}
 }
